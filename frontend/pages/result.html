@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Result | MediSummary</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <img src="../assets/logo.png" alt="Logo">
+        </div>
+
+        <div>
+            <h2>MediSummary</h2>
+            <p>AI-assisted medical report summaries</p>
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="result-container">
+
+    <div class="result-card">
+
+        <div class="top-bar">
+
+            <div>
+                <h4>Report</h4>
+                <p>CBC_Report.pdf</p>
+            </div>
+
+            <button onclick="window.location='../index.html'">
+                Analyze Another Report
+            </button>
+
+        </div>
+
+        <hr>
+
+        <section>
+
+            <h3>Summary</h3>
+
+            <p id="summary"></p>
+
+        </section>
+
+        <section>
+
+            <h3>Key Findings</h3>
+
+            <ul id="findings"></ul>
+
+        </section>
+
+        <section>
+
+            <h3>What This Might Mean</h3>
+
+            <p>
+
+                These findings may indicate mild iron deficiency and increased
+                cardiovascular risk due to cholesterol. Clinical correlation
+                is recommended.
+
+            </p>
+
+        </section>
+
+        <section>
+
+            <h3>Recommended Next Steps</h3>
+
+           <ol id="recommendations"></ol>
+
+        </section>
+
+        <section>
+
+            <h3>Preferred Next Stage</h3>
+
+            <p id="nextStage"></p>
+
+        </section>
+
+        <section>
+
+            <h3>Disclaimer</h3>
+
+            <p id="disclaimer"></p>
+
+        </section>
+
+    </div>
+
+</div>
+
+<script>
+
+
+const analysis = JSON.parse(localStorage.getItem("analysis"));
+
+document.getElementById("summary").innerText =
+analysis.summary;
+
+document.getElementById("nextStage").innerText =
+analysis.next_stage;
+
+document.getElementById("disclaimer").innerText =
+analysis.disclaimer;
+
+const findings = document.getElementById("findings");
+
+analysis.key_findings.forEach(item=>{
+
+    const li=document.createElement("li");
+
+    li.innerText=item;
+
+    findings.appendChild(li);
+
+});
+
+const rec=document.getElementById("recommendations");
+
+analysis.recommendations.forEach(item=>{
+
+    const li=document.createElement("li");
+
+    li.innerText=item;
+
+    rec.appendChild(li);
+
+});
+
+</script>
+
+
+</body>
+</html>
